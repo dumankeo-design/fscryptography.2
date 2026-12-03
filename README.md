@@ -6,10 +6,12 @@ Backend de cifrado streaming AEAD basado en XChaCha20-Poly1305 (libsodium Secret
 ## Instalación
 
 ```bash
-pip install -e .   
+pip install -e .
+```
 
-USO
-from fscrypt_secretstream import SecretStreamBackend
+## USO
+
+" from fscrypt_secretstream import SecretStreamBackend
 from nacl.utils import random
 
 key = random(32)
@@ -27,9 +29,10 @@ with SecretStreamBackend() as dec:
     pt2, is_final = dec.decrypt_segment(ct2)
 
 print(pt1 + pt2)  # b"hola mundo"
+```
+## Formato de archivo
 
-Formato de archivo
-
+```
 [HEADER 24B] [seg1: ct+17B] [seg2: ct+17B] ... [segN: ct+17B, TAG_FINAL]
 
 pytest tests/ -v
@@ -50,9 +53,5 @@ pytest tests/ -v
 | 5 | `tests/test_backend.py` | Crear |
 | 6 | `README.md` | Crear |
 
-## Después, en la terminal:
 
-```bash
-cd fscrypt-secretstream
-pip install -e ".[dev]"
-pytest tests/ -v   
+```
